@@ -42,7 +42,7 @@
       if (c.bg) a.style.setProperty('--bg', c.bg);
       if (c.pos) a.style.setProperty('--pos', c.pos);
       a.setAttribute('aria-label', t.titulo + (t.ano ? ', ' + t.ano : '') + (t.papel ? ', ' + papelDe(t, area) : ''));
-      if (c.src) { var im = el('img'); im.src = c.src; im.alt = ''; im.decoding = 'async'; a.appendChild(im); }
+      if (c.src) { var bb = el('img', 'bgb'); bb.src = c.src; bb.alt = ''; bb.loading = 'lazy'; a.appendChild(bb); var im = el('img'); im.src = c.src; im.alt = ''; im.decoding = 'async'; a.appendChild(im); }
       if (t.preview && !reduce) {
         var v = el('video'); v.muted = true; v.loop = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.dataset.src = t.preview; v.setAttribute('aria-hidden', 'true'); a.appendChild(v);
         v.addEventListener('playing', function () { a.classList.add('playing'); });
@@ -54,6 +54,18 @@
       m.appendChild(a);
     });
     stage.appendChild(m);
+    function mob() { return window.innerWidth <= 820; }
+    if (!single) {
+      var pg = el('div', 'pager'); stage.appendChild(pg);
+      var cards = m.querySelectorAll('.strip');
+      var updP = function () {
+        if (!mob()) return;
+        var w = cards[0].offsetWidth + 10, i = Math.min(cards.length - 1, Math.round(m.scrollLeft / w));
+        if (m.scrollLeft + m.clientWidth >= m.scrollWidth - 4) i = cards.length - 1;
+        pg.textContent = (i + 1) + ' / ' + cards.length;
+      };
+      m.addEventListener('scroll', updP, { passive: true }); setTimeout(updP, 60);
+    }
 
     function setOn(a) {
       Array.prototype.forEach.call(m.querySelectorAll('.strip.on'), function (o) { if (o !== a) off(o); });
@@ -67,10 +79,10 @@
     }
     function clear() { Array.prototype.forEach.call(m.querySelectorAll('.strip.on'), off); m.classList.remove('focus'); }
     Array.prototype.forEach.call(m.querySelectorAll('.strip'), function (a) {
-      a.addEventListener('mouseenter', function () { if (!touch) setOn(a); });
-      a.addEventListener('focus', function () { setOn(a); });
+      a.addEventListener('mouseenter', function () { if (!touch && !mob()) setOn(a); });
+      a.addEventListener('focus', function () { if (!mob()) setOn(a); });
       a.addEventListener('click', function (e) {
-        if (touch && !a.classList.contains('on') && !single) { e.preventDefault(); setOn(a); }
+        if (touch && !mob() && !a.classList.contains('on') && !single) { e.preventDefault(); setOn(a); }
       });
     });
     m.addEventListener('mouseleave', function () { if (!touch) clear(); });
