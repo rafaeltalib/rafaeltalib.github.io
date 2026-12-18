@@ -28,8 +28,8 @@ window.SITE = {
       tipo: "Série Netflix · Café Royal · direção geral de Luiz Villaça · gravada de dezembro de 2025 a março de 2026",
       cover: { src: "assets/img/habeas-corpus-01.jpg", pos: "30% 50%" },
       texto: [
-        "Abria as locações, fazia as vistorias e era o contato entre a equipe e os donos dos espaços, resolvendo os imprevistos na hora.",
-        "Quando uma locação muito específica caiu de última hora, com três diárias em risco e uma semana para repor, percorri de carro prédios com o perfil procurado e, por indicação de uma arquiteta conhecida, cheguei à gerência do edifício que acabou sendo usado."
+        "Responsável pela abertura das locações, pelas vistorias e pela interlocução entre a equipe e os proprietários dos espaços, resolvendo imprevistos durante as diárias.",
+        "Quando uma locação muito específica foi perdida de última hora, com três diárias em risco e uma semana para repor, percorreu de carro edifícios com o perfil procurado e, por indicação de uma arquiteta, chegou à gerência do prédio que acabou sendo utilizado."
       ],
       midia: [
         { t: "img", src: "assets/img/habeas-corpus-01.jpg" },
@@ -45,7 +45,7 @@ window.SITE = {
       cover: { src: "assets/img/piadocas-poster-ilha.jpg", pos: "50% 30%" },
       preview: "assets/vid/prev/piadocas.mp4",
       texto: [
-        "Fui responsável pela produção integral dos conteúdos do Piadocas, perfil associado ao humorista Matheus Ceará, incluindo planejamento, orçamento e realização."
+        "Responsável pela produção integral dos conteúdos do Piadocas, perfil associado ao humorista Matheus Ceará, incluindo planejamento, orçamento e realização."
       ],
       midia: [
         { t: "video", src: "assets/vid/piadocas-ilha.mp4", poster: "assets/img/piadocas-poster-ilha.jpg", cap: "Ilha" },
@@ -60,7 +60,7 @@ window.SITE = {
       tipo: "Videoclipe de Giovana Moraes",
       cover: { src: "assets/img/valentina-capa.jpg", pos: "50% 35%" },
       texto: [
-        "Cuidei do orçamento e das contratações, da logística, do aluguel de equipamentos, de locação e de estúdio, e dos pagamentos e contratos."
+        "Responsável pelo orçamento e pelas contratações, pela logística, pelo aluguel de equipamentos, locação e estúdio, e pela gestão de pagamentos e contratos."
       ],
       midia: [
         { t: "yt", id: "Ilx1KhGw1O0", cap: "Videoclipe" },
@@ -77,7 +77,7 @@ window.SITE = {
       tipo: "Longa-metragem",
       cover: { src: "assets/img/uma-praia-poster.jpg", pos: "50% 30%" },
       texto: [
-        "Fiz a prestação de contas do transporte, apoiei o mapa de transporte e coordenei os veículos da produção: maquinária, elétrica, câmera, van de som, van de equipe, carros de elenco e motoboys."
+        "Responsável pela prestação de contas do transporte, com apoio ao mapa de transporte e coordenação dos veículos da produção: maquinária, elétrica, câmera, van de som, van de equipe, carros de elenco e motoboys."
       ],
       midia: [{ t: "img", src: "assets/img/uma-praia-poster.jpg" }].concat([1, 2, 3, 4, 5, 6].map(i => ({ t: "video", src: `assets/vid/praia-${i}.mp4`, cap: i === 1 ? "Bastidores" : "" })))
     },
@@ -87,7 +87,7 @@ window.SITE = {
       tipo: "Publicidade",
       cover: { src: "assets/img/benegripe-cover.jpg", pos: "50% 25%" },
       texto: [
-        "Abri o set, fiz a vistoria da locação e fui o contato com o dono do espaço durante as gravações."
+        "Responsável pela abertura do set, pela vistoria da locação e pelo contato com o proprietário do espaço durante as gravações."
       ],
       midia: [{ t: "video", src: "assets/vid/benegripe.mp4", cap: "Bastidores" }]
     },
@@ -98,8 +98,8 @@ window.SITE = {
       cover: { src: "assets/img/series-01.jpg", pos: "50% 40%" },
       preview: "assets/vid/prev/series.mp4",
       texto: [
-        "Montei e cuidei da estrutura de set, quase como um platô, garantindo que todas as equipes tivessem as condições para gravar. Negociava com os donos das locações, coordenei o deslocamento da estrutura e a locação e devolução de equipamentos e infraestrutura.",
-        "Com um ritmo de gravação muito rápido, eu sempre planejava cinco ou seis cenas à frente."
+        "Responsável pela montagem e pela manutenção da estrutura de set, quase um platô, garantindo condições de gravação para todas as equipes. Negociou com os proprietários das locações e coordenou o deslocamento da estrutura, além da locação e da devolução de equipamentos e infraestrutura.",
+        "Em um ritmo de gravação muito rápido, mantinha o planejamento de cinco a seis cenas à frente."
       ],
       lista: [
         "O Retorno da Herdeira Perdida (português), 1º assistente de produção",
@@ -123,8 +123,8 @@ window.SITE = {
       cover: { src: "assets/img/firme-01.jpg", pos: "50% 30%" },
       texto: [
         "Rogério, um técnico de teatro de meia-idade, está abatido e cansado. No trabalho é criticado pelo desempenho e, apesar da simpatia dos colegas, não vê luz no fim do túnel. Sob estresse e pressão numa tarefa, ele a transforma num ato que decidirá seu futuro, resistindo e lutando por si e pela própria vida.",
-        "Cuidei do orçamento, do aluguel de equipamentos, das contratações e dos termos, da alimentação, da infraestrutura e do transporte.",
-        "A gravação foi no Teatro Paulo Eiró, teatro municipal de São Paulo, com isenção da São Paulo Film Commission."
+        "Responsável pelo orçamento, pelo aluguel de equipamentos, pelas contratações e termos, e pela alimentação, infraestrutura e transporte.",
+        "A gravação ocorreu no Teatro Paulo Eiró, teatro municipal de São Paulo, com isenção da São Paulo Film Commission."
       ],
       midia: [
         { t: "img", src: "assets/img/firme-01.jpg" }, { t: "img", src: "assets/img/firme-02.jpg" },
@@ -140,7 +140,7 @@ window.SITE = {
       cover: { src: "assets/img/deixa-joao-01.jpg", pos: "50% 30%" },
       texto: [
         "Rita e João decidem seguir o caminho inverso e fugir da capital em busca de uma vida melhor.",
-        "Foram três diárias, com baixo orçamento, total liberdade artística e colaboração horizontal. Um apagão de quatro dias em São Paulo atingiu uma das diárias, e resolvi na hora com um espelho rebatendo a luz do sol pela janela, que funcionou melhor que os refletores."
+        "Três diárias, com baixo orçamento, liberdade artística total e colaboração horizontal. Um apagão de quatro dias em São Paulo atingiu uma das diárias, e a solução foi um espelho rebatendo a luz do sol pela janela, que funcionou melhor que os refletores."
       ],
       midia: [
         { t: "img", src: "assets/img/deixa-joao-01.jpg" }, { t: "img", src: "assets/img/deixa-joao-02.jpg" },
@@ -154,7 +154,7 @@ window.SITE = {
       cover: { bg: "#2b3a40" },
       resumo: "Sangue Quente, TV Cultura e 48ª Mostra de SP.",
       texto: [
-        "Sangue Quente, documentário para a Netflix (Paranoid), 2025. Cuidei da logística, incluindo as regras de acesso ao presídio e duas frentes de gravação, em Atibaia e Mogi das Cruzes. Enviei com antecedência as listas de pessoas e equipamentos, orientei a equipe e conferia tudo na entrada. Projeto cancelado antes do fim das gravações e não lançado.",
+        "Sangue Quente, documentário para a Netflix (Paranoid), 2025. Responsável pela logística, incluindo as regras de acesso ao presídio e duas frentes de gravação, em Atibaia e Mogi das Cruzes. Enviou com antecedência as listas de pessoas e equipamentos, orientou a equipe e conferiu a entrada de todos. Projeto cancelado antes do fim das gravações e não lançado.",
         "TV Cultura, estagiário de produção nos programas Clássicos e Prelúdio.",
         "48ª Mostra Internacional de Cinema de São Paulo, monitor."
       ],
@@ -166,8 +166,8 @@ window.SITE = {
       tipo: "Peça de teatro · Itaú Cultural",
       cover: { src: "assets/img/savannah-bay-01.jpg", pos: "50% 40%" },
       texto: [
-        "Estive em todos os ensaios e cuidei da sala de ensaio. Atendi as demandas de sistemas, cenário e dispositivos de cena, fiz cortes no roteiro e anotei os pontos-chave para passar à equipe.",
-        "Depois acompanhei a peça e supervisionei os elementos, sistemas e dispositivos de palco."
+        "Presente em todos os ensaios, responsável pela sala de ensaio e pelas demandas de sistemas, cenário e dispositivos de cena. Realizou cortes no roteiro e registrou os pontos-chave para repasse à equipe.",
+        "Na temporada, acompanhou a peça e supervisionou os elementos, sistemas e dispositivos de palco."
       ],
       creditos: "Fotos: Alê Cartan e Giorgio D'Onofrio",
       midia: [
@@ -183,7 +183,7 @@ window.SITE = {
       cover: { src: "assets/img/descriacao-01.jpg", pos: "50% 40%" },
       preview: "assets/vid/prev/descriacao.mp4",
       texto: [
-        "Organizei o set e a ordem do dia, montei o plano de filmagem e o cronograma, e fiz a comunicação entre direção, produção e equipe técnica."
+        "Organização do set e da ordem do dia, elaboração do plano de filmagem e do cronograma, e comunicação entre direção, produção e equipe técnica."
       ],
       midia: [
         { t: "video", src: "assets/vid/descriacao-1.mp4", cap: "Bastidores" },
@@ -199,7 +199,7 @@ window.SITE = {
       tipo: "Curta-metragem documental",
       cover: { src: "assets/img/alem-do-palco-01.jpg", fit: "contain", bg: "#0d0d0e" },
       texto: [
-        "Curta documental que fiz na faculdade, a partir de um estudo meu sobre Eduardo Coutinho. Tem quatro personagens."
+        "Curta documental realizado na faculdade, a partir de um estudo sobre Eduardo Coutinho, com quatro personagens."
       ],
       midia: [{ t: "img", src: "assets/img/alem-do-palco-01.jpg" }]
     },
@@ -210,11 +210,11 @@ window.SITE = {
       tipo: "Espetáculo multicâmera em 4K · novembro de 2026",
       cover: { src: "assets/img/nando-viana-01.jpg", pos: "58% 50%" },
       texto: [
-        "Fiz a direção de fotografia de um espetáculo gravado com cinco câmeras Sony FX3. Cuidei dos enquadramentos, da composição e da iluminação, e da configuração e integração dos equipamentos de imagem e som."
+        "Direção de fotografia de um espetáculo gravado com cinco câmeras Sony FX3, com responsabilidade por enquadramentos, composição e iluminação, além da configuração e integração dos equipamentos de imagem e som."
       ],
       variantes: {
         edicao: { texto: [
-          "Editei e finalizei o espetáculo multicâmera em 4K: sincronização, montagem narrativa e seleção de planos no Premiere Pro, e correção de cor e uniformização da imagem no DaVinci Resolve."
+          "Edição e finalização do espetáculo multicâmera em 4K: sincronização, montagem narrativa e seleção de planos no Premiere Pro, e correção de cor e uniformização da imagem no DaVinci Resolve."
         ] }
       },
       midia: [
@@ -230,7 +230,7 @@ window.SITE = {
       cover: { bg: "#4a3430" },
       resumo: "Retratos em estúdio para o livro de Giovanna Pezolato: capa, contracapa, foto da autora e abertura de capítulos.",
       texto: [
-        "Fui convidado pela autora para fotografar o livro, que ainda estava sendo escrito. Depois de conversarmos sobre o tema, fizemos retratos em estúdio para a capa, a contracapa, a foto da autora e a abertura de capítulos. Cerca de dez fotos entraram na publicação."
+        "Convidado pela autora para fotografar o livro, ainda em fase de escrita. Após conversa sobre o tema, realizou retratos em estúdio para a capa, a contracapa, a foto da autora e a abertura de capítulos. Cerca de dez fotos foram incluídas na publicação."
       ],
       midia: []
     },
@@ -240,7 +240,7 @@ window.SITE = {
       tipo: "Peça de teatro · Sesc Consolação · direção de Helena Ignez",
       cover: { src: "assets/img/vestido-01.jpg", pos: "70% 50%" },
       texto: [
-        "Fiz a pesquisa e a curadoria de imagem e produzi o material audiovisual das projeções do espetáculo, o que envolveu fotografia, iluminação e composição de quadro."
+        "Pesquisa e curadoria de imagem e produção do material audiovisual das projeções do espetáculo, envolvendo fotografia, iluminação e composição de quadro."
       ],
       midia: [
         { t: "img", src: "assets/img/vestido-01.jpg" }, { t: "img", src: "assets/img/vestido-02.jpg" },
@@ -277,7 +277,7 @@ window.SITE = {
       cover: { src: "assets/img/eclipse-01.jpg", pos: "42% 50%" },
       preview: "assets/vid/prev/eclipse.mp4",
       texto: [
-        "Fui assistente de arte e ajudei também na contra-regragem: produção de objetos, montagem e dressing de cenário e desprodução."
+        "Assistente de arte, com apoio também à contrarregragem: produção de objetos, montagem e dressing de cenário e desprodução."
       ],
       midia: [
         { t: "img", src: "assets/img/eclipse-01.jpg" },
@@ -288,7 +288,7 @@ window.SITE = {
   },
   sobre: {
     foto: "assets/img/rafael.jpg",
-    bio: "Desenvolvo projetos da ideia à gravação e resolvo os problemas de produção que surgem no caminho. Sou formado em Cinema e Audiovisual, fundador do coletivo Pináculo Filmes e proprietário da produtora Bola Amarela Filmes.",
+    bio: "Desenvolve projetos da ideia à gravação e resolve os problemas de produção que surgem no caminho. Formado em Cinema e Audiovisual, é fundador do coletivo Pináculo Filmes e proprietário da produtora Bola Amarela Filmes.",
     blocos: [
       { titulo: "Formação", itens: [
         "Cinema e Audiovisual, Universidade São Judas Tadeu, 2020 a 2023",
