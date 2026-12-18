@@ -16,7 +16,7 @@ window.SITE = {
   ],
   /* ordem dentro de cada área = ordem dos cards */
   ordem: {
-    todos: ["nando-viana", "habeas-corpus", "piadocas", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao", "savannah-bay", "descriacao", "alem-do-palco", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "outras-producao"],
+    todos: ["nando-viana", "habeas-corpus", "piadocas", "descriacao", "savannah-bay", "firme", "deixa-joao", "valentina", "uma-praia", "series-verticais", "benegripe", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "alem-do-palco", "outras-producao"],
     producao: ["nando-viana", "habeas-corpus", "piadocas", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao", "outras-producao"],
     direcao: ["savannah-bay", "descriacao", "deixa-joao", "alem-do-palco"],
     fotografia: ["nando-viana", "noites-mal-dormidas", "vestido-de-noiva", "outras-fotografia"],
