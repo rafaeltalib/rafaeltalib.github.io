@@ -200,13 +200,13 @@
     Array.prototype.forEach.call(work.querySelectorAll('video'), function (v) { v.pause(); });
     setTimeout(function () { if (openSlug === null) { work.hidden = true; work.innerHTML = ''; } }, 480);
   }
-  function closeWork() { location.hash = '#/' + (current || 'producao'); }
+  function closeWork() { location.hash = '#/' + (current || 'todos'); }
 
   /* ---------- rotas ---------- */
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-    var area = parts[0] || 'producao';
-    if (!S.areas.some(function (a) { return a.id === area; })) area = 'producao';
+    var area = parts[0] || 'todos';
+    if (!S.areas.some(function (a) { return a.id === area; })) area = 'todos';
     renderArea(area);
     var slug = parts[1];
     if (slug && W[slug] && (S.ordem[area] || []).indexOf(slug) > -1) openWork(slug, area);

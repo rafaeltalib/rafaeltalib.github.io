@@ -6,6 +6,7 @@ window.SITE = {
     imdb: "https://www.imdb.com/pt/name/nm17096704/"
   },
   areas: [
+    { id: "todos", nome: "Todos" },
     { id: "producao", nome: "Produção" },
     { id: "direcao", nome: "Direção" },
     { id: "fotografia", nome: "Fotografia" },
@@ -15,6 +16,7 @@ window.SITE = {
   ],
   /* ordem dentro de cada área = ordem dos cards */
   ordem: {
+    todos: ["nando-viana", "habeas-corpus", "piadocas", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao", "savannah-bay", "descriacao", "alem-do-palco", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "outras-producao"],
     producao: ["nando-viana", "habeas-corpus", "piadocas", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao", "outras-producao"],
     direcao: ["savannah-bay", "descriacao", "deixa-joao", "alem-do-palco"],
     fotografia: ["nando-viana", "noites-mal-dormidas", "vestido-de-noiva", "outras-fotografia"],
