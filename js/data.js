@@ -57,16 +57,16 @@ window.SITE = {
       titulo: "Valentina", ano: "2025",
       papel: "Produtor executivo e diretor de produção",
       tipo: "Videoclipe de Giovana Moraes",
-      cover: { src: "assets/img/valentina-01.jpg", pos: "50% 50%" },
+      cover: { src: "assets/img/valentina-capa.jpg", pos: "50% 35%" },
       texto: [
         "Cuidei do orçamento e das contratações, da logística, do aluguel de equipamentos, de locação e de estúdio, e dos pagamentos e contratos."
       ],
       midia: [
         { t: "yt", id: "Ilx1KhGw1O0", cap: "Videoclipe" },
-        { t: "img", src: "assets/img/valentina-01.jpg" }, { t: "img", src: "assets/img/valentina-02.jpg" },
-        { t: "img", src: "assets/img/valentina-03.jpg" }, { t: "img", src: "assets/img/valentina-04.jpg" },
+        { t: "img", src: "assets/img/valentina-capa.jpg" }, { t: "img", src: "assets/img/valentina-01.jpg" }, { t: "img", src: "assets/img/valentina-02.jpg" },
+        { t: "img", src: "assets/img/valentina-04.jpg" },
         { t: "img", src: "assets/img/valentina-05.jpg" }, { t: "img", src: "assets/img/valentina-06.jpg" },
-        { t: "img", src: "assets/img/valentina-07.jpg" }, { t: "img", src: "assets/img/valentina-08.jpg" },
+        { t: "img", src: "assets/img/valentina-08.jpg" },
         { t: "img", src: "assets/img/valentina-09.jpg" }, { t: "img", src: "assets/img/valentina-10.jpg" }
       ]
     },
@@ -78,7 +78,7 @@ window.SITE = {
       texto: [
         "Fiz a prestação de contas do transporte, apoiei o mapa de transporte e coordenei os veículos da produção: maquinária, elétrica, câmera, van de som, van de equipe, carros de elenco e motoboys."
       ],
-      midia: [{ t: "img", src: "assets/img/uma-praia-poster.jpg" }, { t: "img", src: "assets/img/uma-praia-arte.jpg" }].concat([1, 2, 3, 4, 5, 6].map(i => ({ t: "video", src: `assets/vid/praia-${i}.mp4`, cap: i === 1 ? "Bastidores" : "" })))
+      midia: [{ t: "img", src: "assets/img/uma-praia-poster.jpg" }].concat([1, 2, 3, 4, 5, 6].map(i => ({ t: "video", src: `assets/vid/praia-${i}.mp4`, cap: i === 1 ? "Bastidores" : "" })))
     },
     "benegripe": {
       titulo: "Benegripe", ano: "2025",
