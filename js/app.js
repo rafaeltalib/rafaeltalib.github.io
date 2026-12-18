@@ -23,6 +23,11 @@
     Array.prototype.forEach.call(nav.children, function (a) {
       if (a.dataset.a === area) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    var act = nav.querySelector('[aria-current]');
+    if (act && window.innerWidth <= 820) {
+      var go = function () { nav.scrollTo({ left: nav.scrollLeft + act.getBoundingClientRect().left - nav.getBoundingClientRect().left, behavior: 'smooth' }); };
+      go(); setTimeout(go, 300);
+    }
     document.title = (area === 'sobre' ? 'Sobre' : nomeArea(area)) + ' · Rafael Talib';
     if (area === 'sobre') return renderSobre();
 
