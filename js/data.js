@@ -74,19 +74,17 @@ window.SITE = {
       titulo: "Uma Praia em Nossas Vidas", ano: "2025",
       papel: "Assistente de transporte",
       tipo: "Longa-metragem",
-      cover: { src: "assets/img/uma-praia-cover.jpg", pos: "50% 50%" },
-      preview: "assets/vid/prev/praia.mp4",
+      cover: { src: "assets/img/uma-praia-poster.jpg", pos: "50% 30%" },
       texto: [
         "Fiz a prestação de contas do transporte, apoiei o mapa de transporte e coordenei os veículos da produção: maquinária, elétrica, câmera, van de som, van de equipe, carros de elenco e motoboys."
       ],
-      midia: [1, 2, 3, 4, 5, 6].map(i => ({ t: "video", src: `assets/vid/praia-${i}.mp4`, cap: i === 1 ? "Bastidores" : "" }))
+      midia: [{ t: "img", src: "assets/img/uma-praia-poster.jpg" }, { t: "img", src: "assets/img/uma-praia-arte.jpg" }].concat([1, 2, 3, 4, 5, 6].map(i => ({ t: "video", src: `assets/vid/praia-${i}.mp4`, cap: i === 1 ? "Bastidores" : "" })))
     },
     "benegripe": {
       titulo: "Benegripe", ano: "2025",
       papel: "Assistente de locação",
       tipo: "Publicidade",
-      cover: { bg: "#2f4a3d" },
-      resumo: "Abertura do set, vistoria e contato com o dono da locação.",
+      cover: { src: "assets/img/benegripe-cover.jpg", pos: "50% 25%" },
       texto: [
         "Abri o set, fiz a vistoria da locação e fui o contato com o dono do espaço durante as gravações."
       ],
@@ -112,7 +110,9 @@ window.SITE = {
         { t: "video", src: "assets/vid/series-herdeira.mp4", poster: "assets/img/series-01.jpg", cap: "O Retorno da Herdeira Perdida, trailer" },
         { t: "video", src: "assets/vid/series-gloria.mp4", poster: "assets/img/series-02.jpg", cap: "O Retorno da Glória do Meu Marido, trailer" },
         { t: "video", src: "assets/vid/series-regreso.mp4", poster: "assets/img/series-03.jpg", cap: "El Regreso de la Heredera Perdida" },
-        { t: "img", src: "assets/img/series-04.jpg" }
+        { t: "img", src: "assets/img/series-04.jpg" },
+        { t: "video", src: "assets/vid/series-bilionario.mp4", poster: "assets/img/series-05.jpg", cap: "Conquistei um Bilionário para Ser Meu Marido" },
+        { t: "img", src: "assets/img/series-05.jpg" }
       ]
     },
     "firme": {
@@ -121,6 +121,7 @@ window.SITE = {
       tipo: "Curta-metragem · selecionado em 15 festivais",
       cover: { src: "assets/img/firme-01.jpg", pos: "50% 30%" },
       texto: [
+        "Rogério, um técnico de teatro de meia-idade, está abatido e cansado. No trabalho é criticado pelo desempenho e, apesar da simpatia dos colegas, não vê luz no fim do túnel. Sob estresse e pressão numa tarefa, ele a transforma num ato que decidirá seu futuro, resistindo e lutando por si e pela própria vida.",
         "Cuidei do orçamento, do aluguel de equipamentos, das contratações e dos termos, da alimentação, da infraestrutura e do transporte.",
         "A gravação foi no Teatro Paulo Eiró, teatro municipal de São Paulo, com isenção da São Paulo Film Commission."
       ],
@@ -167,9 +168,11 @@ window.SITE = {
         "Estive em todos os ensaios e cuidei da sala de ensaio. Atendi as demandas de sistemas, cenário e dispositivos de cena, fiz cortes no roteiro e anotei os pontos-chave para passar à equipe.",
         "Depois acompanhei a peça e supervisionei os elementos, sistemas e dispositivos de palco."
       ],
-      creditos: "Fotos: Alê Cartan",
+      creditos: "Fotos: Alê Cartan e Giorgio D'Onofrio",
       midia: [
-        { t: "img", src: "assets/img/savannah-bay-01.jpg" }, { t: "img", src: "assets/img/savannah-bay-02.jpg" }
+        { t: "img", src: "assets/img/savannah-bay-01.jpg" }, { t: "img", src: "assets/img/savannah-bay-03.jpg" },
+        { t: "img", src: "assets/img/savannah-bay-04.jpg" }, { t: "img", src: "assets/img/savannah-bay-05.jpg" },
+        { t: "img", src: "assets/img/savannah-bay-02.jpg" }
       ]
     },
     "descriacao": {
