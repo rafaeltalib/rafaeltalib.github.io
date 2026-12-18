@@ -1,7 +1,7 @@
 /* Conteúdo do portfólio. Para atualizar o site, edite só este arquivo (ou peça ao Claude). */
 window.SITE = {
   contato: {
-    email: "bolaamarelafilmes@gmail.com",
+    email: "rafaeltalib01@gmail.com",
     instagram: "https://instagram.com/rafael.talib",
     imdb: "https://www.imdb.com/pt/name/nm17096704/"
   },

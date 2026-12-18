@@ -125,3 +125,12 @@ body.light :focus-visible{outline-color:var(--ink)}
 
 .about .me{display:block;width:min(100%,380px);aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;margin-bottom:40px}
 .work .lk{margin-top:14px}.work .lk a{font-weight:700;font-size:17px;border-bottom:2px solid currentColor;text-decoration:none;padding-bottom:2px}
+
+.car{position:relative;min-width:0}
+.cb{position:absolute;top:calc(min(72vh,760px)/2 - 26px);width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font:700 24px Archivo,sans-serif;cursor:pointer;z-index:5;backdrop-filter:blur(6px);transition:opacity .25s,background .25s}
+.cb:hover{background:#fff;color:#000}.cb:disabled{opacity:0;pointer-events:none}.cb:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cb.prev{left:10px}.cb.next{right:10px}
+.cnt{font-size:14px;font-weight:600;margin-top:4px;opacity:.85}
+body.light .top{background:var(--paper)}
+body.light .top{padding-bottom:12px}
+@media (max-width:820px){.cb{top:calc(62vh/2 - 26px);width:44px;height:44px}body.light .top{background:var(--paper)}}

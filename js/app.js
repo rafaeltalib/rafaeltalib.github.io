@@ -138,7 +138,25 @@
       rail.addEventListener('wheel', function (e) {
         if (window.innerWidth > 820 && Math.abs(e.deltaY) > Math.abs(e.deltaX) && rail.scrollWidth > rail.clientWidth) { rail.scrollLeft += e.deltaY; e.preventDefault(); }
       }, { passive: false });
-      wrap.appendChild(rail);
+      var car = el('div', 'car');
+      car.appendChild(rail);
+      if (t.midia.length > 1) {
+        var prev = el('button', 'cb prev', '&#8592;'), next = el('button', 'cb next', '&#8594;'), cnt = el('div', 'cnt');
+        prev.setAttribute('aria-label', 'Anterior'); next.setAttribute('aria-label', 'Próximo');
+        var items = rail.children;
+        function cur() { var x = rail.scrollLeft + 4, i = 0; for (var k = 0; k < items.length; k++) { if (items[k].offsetLeft - rail.offsetLeft <= x + 40) i = k; } return i; }
+        function upd() {
+          var i = cur(), end = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+          cnt.textContent = (end ? items.length : i + 1) + ' / ' + items.length;
+          prev.disabled = rail.scrollLeft < 4; next.disabled = end;
+        }
+        function go(d) { var i = Math.max(0, Math.min(items.length - 1, cur() + d)); rail.scrollTo({ left: items[i].offsetLeft - rail.offsetLeft, behavior: 'smooth' }); }
+        prev.onclick = function () { go(-1); }; next.onclick = function () { go(1); };
+        rail.addEventListener('scroll', upd, { passive: true });
+        car.appendChild(prev); car.appendChild(next); car.appendChild(cnt);
+        setTimeout(upd, 60); window.addEventListener('resize', upd);
+      }
+      wrap.appendChild(car);
     } else { work.classList.add('nomedia'); }
     work.appendChild(wrap);
     work.hidden = false;
