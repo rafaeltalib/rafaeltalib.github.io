@@ -193,3 +193,11 @@ body.light .top{padding-bottom:12px}
   .sarr:hover{background:#fff;color:#000}.sarr:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .sarr.prev{left:16px}.sarr.next{right:16px}
 }
+
+/* setas: ícone circular vazado, cor do papel do site */
+.cb,.sarr{background:none!important;border:0!important;border-radius:0;padding:0;backdrop-filter:none!important;color:var(--paper,#e6eae8);filter:drop-shadow(0 2px 12px rgba(0,0,0,.45));transition:transform .25s var(--ease),opacity .25s}
+.cb svg,.sarr svg{display:block;width:100%;height:100%;fill:currentColor}
+.cb{width:56px;height:56px}.sarr{width:60px;height:60px}
+.cb.prev svg,.sarr.prev svg{transform:rotate(180deg)}
+.cb:hover,.sarr:hover{background:none!important;color:#fff;transform:scale(1.1)}
+@media (max-width:820px){.cb{width:46px;height:46px}}

@@ -15,6 +15,7 @@
   function papelDe(t, area) { return (t.papeis && t.papeis[area]) || t.papel; }
 
   /* ---------- mural ---------- */
+  var ARW = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16,2C8.3,2,2,8.3,2,16s6.3,14,14,14s14-6.3,14-14S23.7,2,16,2z M21.7,16.7l-4,4C17.5,20.9,17.3,21,17,21s-0.5-0.1-0.7-0.3c-0.4-0.4-0.4-1,0-1.4l2.3-2.3H10c-0.6,0-1-0.4-1-1s0.4-1,1-1h8.6l-2.3-2.3c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l4,4c0.1,0.1,0.2,0.2,0.2,0.3c0.1,0.2,0.1,0.5,0,0.8C21.9,16.5,21.8,16.6,21.7,16.7z"/></svg>';
   function renderArea(area) {
     if (current === area) return;
     current = area;
@@ -61,7 +62,7 @@
     stage.appendChild(m);
     if (!single && slugs.length > 7) {
       m.classList.add('scroll');
-      var ar = el('button', 'sarr prev', '&#8592;'), al = el('button', 'sarr next', '&#8594;');
+      var ar = el('button', 'sarr prev', ARW), al = el('button', 'sarr next', ARW);
       ar.setAttribute('aria-label', 'Trabalhos anteriores'); al.setAttribute('aria-label', 'Mais trabalhos');
       var stepW = function () { return Math.round(window.innerWidth / 7) * 3; };
       ar.onclick = function () { m.scrollBy({ left: -stepW(), behavior: 'smooth' }); };
@@ -175,7 +176,7 @@
       var car = el('div', 'car');
       car.appendChild(rail);
       if (t.midia.length > 1) {
-        var prev = el('button', 'cb prev', '&#8592;'), next = el('button', 'cb next', '&#8594;'), cnt = el('div', 'cnt'), th = el('div', 'thumbs');
+        var prev = el('button', 'cb prev', ARW), next = el('button', 'cb next', ARW), cnt = el('div', 'cnt'), th = el('div', 'thumbs');
         prev.setAttribute('aria-label', 'Anterior'); next.setAttribute('aria-label', 'Próximo');
         var items = rail.children;
         function cur() { var x = rail.scrollLeft + 4, i = 0; for (var k = 0; k < items.length; k++) { if (items[k].offsetLeft - rail.offsetLeft <= x + 40) i = k; } return i; }
