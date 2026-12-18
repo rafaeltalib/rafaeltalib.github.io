@@ -141,19 +141,29 @@
       var car = el('div', 'car');
       car.appendChild(rail);
       if (t.midia.length > 1) {
-        var prev = el('button', 'cb prev', '&#8592;'), next = el('button', 'cb next', '&#8594;'), cnt = el('div', 'cnt');
+        var prev = el('button', 'cb prev', '&#8592;'), next = el('button', 'cb next', '&#8594;'), cnt = el('div', 'cnt'), th = el('div', 'thumbs');
         prev.setAttribute('aria-label', 'Anterior'); next.setAttribute('aria-label', 'Próximo');
         var items = rail.children;
         function cur() { var x = rail.scrollLeft + 4, i = 0; for (var k = 0; k < items.length; k++) { if (items[k].offsetLeft - rail.offsetLeft <= x + 40) i = k; } return i; }
-        function upd() {
+        var upd = function () {
           var i = cur(), end = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
           cnt.textContent = (end ? items.length : i + 1) + ' / ' + items.length;
           prev.disabled = rail.scrollLeft < 4; next.disabled = end;
-        }
+        };
         function go(d) { var i = Math.max(0, Math.min(items.length - 1, cur() + d)); rail.scrollTo({ left: items[i].offsetLeft - rail.offsetLeft, behavior: 'smooth' }); }
+        t.midia.forEach(function (m, k) {
+          var bt = el('button', 'th'); bt.setAttribute('aria-label', 'Ir para ' + (k + 1));
+          var src = m.t === 'img' ? m.src : m.poster;
+          if (src) { var im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; bt.appendChild(im); }
+          if (m.t !== 'img') bt.appendChild(el('span', 'pl', '&#9654;'));
+          bt.onclick = function () { rail.scrollTo({ left: items[k].offsetLeft - rail.offsetLeft, behavior: 'smooth' }); };
+          th.appendChild(bt);
+        });
+        var oldUpd = upd;
+        upd = function () { oldUpd(); var i = cur(), end = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4; if (end) i = items.length - 1; for (var k = 0; k < th.children.length; k++) th.children[k].classList.toggle('on', k === i); var a = th.children[i]; if (a) th.scrollTo({ left: a.offsetLeft - th.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' }); };
         prev.onclick = function () { go(-1); }; next.onclick = function () { go(1); };
         rail.addEventListener('scroll', upd, { passive: true });
-        car.appendChild(prev); car.appendChild(next); car.appendChild(cnt);
+        car.appendChild(prev); car.appendChild(next); car.appendChild(th); car.appendChild(cnt);
         setTimeout(upd, 60); window.addEventListener('resize', upd);
       }
       wrap.appendChild(car);
