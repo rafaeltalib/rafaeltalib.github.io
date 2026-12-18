@@ -150,7 +150,7 @@ window.SITE = {
       ]
     },
     "tv-cultura": {
-      titulo: "TV Cultura", ano: "2023",
+      titulo: "TV Cultura", ano: "Setembro de 2022 a dezembro de 2023",
       papel: "Estagiário de produção",
       tipo: "Programas Clássicos e Prelúdio",
       cover: { src: "assets/img/tvcultura-01.jpg", pos: "50% 50%" },
@@ -169,7 +169,7 @@ window.SITE = {
     },
     "sangue-quente": {
       titulo: "Sangue Quente", ano: "2025", texto_card: true,
-      papel: "Logística de produção",
+      papel: "Assistente de produção",
       tipo: "Documentário para a Netflix (Paranoid)",
       cover: { bg: "#3a2b2b" },
       texto: [
