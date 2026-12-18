@@ -12,15 +12,17 @@ window.SITE = {
     { id: "fotografia", nome: "Fotografia" },
     { id: "edicao", nome: "Edição e cor" },
     { id: "arte", nome: "Arte e cena" },
+    { id: "outros", nome: "Outros" },
     { id: "sobre", nome: "Sobre" }
   ],
   /* ordem dentro de cada área = ordem dos cards */
   ordem: {
-    todos: ["nando-viana", "habeas-corpus", "piadocas", "descriacao", "savannah-bay", "firme", "deixa-joao", "valentina", "uma-praia", "series-verticais", "benegripe", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "alem-do-palco", "tv-cultura", "sangue-quente", "ativa-td", "monstercam", "mostra-48"],
-    producao: ["nando-viana", "habeas-corpus", "piadocas", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao", "tv-cultura", "sangue-quente", "ativa-td", "mostra-48"],
+    todos: ["nando-viana", "habeas-corpus", "piadocas", "descriacao", "savannah-bay", "firme", "deixa-joao", "valentina", "uma-praia", "series-verticais", "benegripe", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "alem-do-palco"],
+    producao: ["nando-viana", "habeas-corpus", "piadocas", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao"],
     direcao: ["savannah-bay", "descriacao", "deixa-joao", "alem-do-palco"],
-    fotografia: ["nando-viana", "noites-mal-dormidas", "vestido-de-noiva", "monstercam"],
-    edicao: ["nando-viana", "ativa-td"],
+    fotografia: ["nando-viana", "noites-mal-dormidas", "vestido-de-noiva"],
+    edicao: ["nando-viana"],
+    outros: ["tv-cultura", "sangue-quente", "ativa-td", "monstercam", "mostra-48"],
     arte: ["eclipse"]
   },
   trabalhos: {
@@ -191,10 +193,10 @@ window.SITE = {
     "monstercam": {
       titulo: "Monstercam", ano: "2024", texto_card: true,
       papel: "Técnico cinematográfico",
-      tipo: "",
+      tipo: "Locadora de equipamentos cinematográficos",
       cover: { bg: "#2b3340" },
       texto: [
-        "Locadora de equipamentos cinematográficos."
+        "Responsável pela organização e controle operacional de equipamentos audiovisuais, incluindo conferência técnica, preparação de materiais e gestão de retiradas e devoluções. Atendimento a equipes de produção, orientação sobre equipamentos e resolução de demandas operacionais."
       ],
       midia: []
     },
