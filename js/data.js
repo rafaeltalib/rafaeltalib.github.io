@@ -1,0 +1,300 @@
+/* Conteúdo do portfólio. Para atualizar o site, edite só este arquivo (ou peça ao Claude). */
+window.SITE = {
+  contato: {
+    email: "bolaamarelafilmes@gmail.com",
+    instagram: "https://instagram.com/rafael.talib",
+    imdb: "https://www.imdb.com/pt/name/nm17096704/"
+  },
+  areas: [
+    { id: "producao", nome: "Produção" },
+    { id: "direcao", nome: "Direção" },
+    { id: "fotografia", nome: "Fotografia" },
+    { id: "edicao", nome: "Edição e cor" },
+    { id: "arte", nome: "Arte e cena" },
+    { id: "sobre", nome: "Sobre" }
+  ],
+  /* ordem dentro de cada área = ordem dos cards */
+  ordem: {
+    producao: ["habeas-corpus", "piadocas", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao", "outras-producao"],
+    direcao: ["savannah-bay", "descriacao", "deixa-joao", "alem-do-palco"],
+    fotografia: ["nando-viana", "noites-mal-dormidas", "vestido-de-noiva", "outras-fotografia"],
+    edicao: ["nando-viana", "outras-edicao"],
+    arte: ["eclipse"]
+  },
+  trabalhos: {
+    "habeas-corpus": {
+      titulo: "Habeas Corpus", ano: "2026",
+      papel: "Assistente de produção de locação",
+      tipo: "Série Netflix · Café Royal · direção geral de Luiz Villaça · gravada de dezembro de 2025 a março de 2026",
+      cover: { src: "assets/img/habeas-corpus-01.jpg", pos: "30% 50%" },
+      texto: [
+        "Abria as locações, fazia as vistorias e era o contato entre a equipe e os donos dos espaços, resolvendo os imprevistos na hora.",
+        "Quando uma locação muito específica caiu de última hora, com três diárias em risco e uma semana para repor, percorri de carro prédios com o perfil procurado e, por indicação de uma arquiteta conhecida, cheguei à gerência do edifício que acabou sendo usado."
+      ],
+      midia: [
+        { t: "img", src: "assets/img/habeas-corpus-01.jpg" },
+        { t: "img", src: "assets/img/habeas-corpus-02.jpg" },
+        { t: "img", src: "assets/img/habeas-corpus-03.jpg" }
+      ]
+    },
+    "piadocas": {
+      titulo: "Piadocas", ano: "2026",
+      papel: "Produtor audiovisual",
+      tipo: "Conteúdo vertical para Instagram",
+      cover: { src: "assets/img/piadocas-poster-ilha.jpg", pos: "50% 30%" },
+      preview: "assets/vid/prev/piadocas.mp4",
+      texto: [
+        "Fui responsável pela produção integral dos conteúdos do Piadocas, perfil associado ao humorista Matheus Ceará, incluindo planejamento, orçamento e realização."
+      ],
+      midia: [
+        { t: "video", src: "assets/vid/piadocas-ilha.mp4", poster: "assets/img/piadocas-poster-ilha.jpg", cap: "Ilha" },
+        { t: "video", src: "assets/vid/piadocas-bolinho.mp4", poster: "assets/img/piadocas-poster-bolinho.jpg", cap: "Bolinho" },
+        { t: "video", src: "assets/vid/piadocas-cerca.mp4", poster: "assets/img/piadocas-poster-cerca.jpg", cap: "Cerca elétrica" },
+        { t: "video", src: "assets/vid/piadocas-genro.mp4", poster: "assets/img/piadocas-poster-genro.jpg", cap: "Genro ginecologista" }
+      ]
+    },
+    "valentina": {
+      titulo: "Valentina", ano: "2025",
+      papel: "Produtor executivo e diretor de produção",
+      tipo: "Videoclipe de Giovana Moraes",
+      cover: { src: "assets/img/valentina-01.jpg", pos: "50% 50%" },
+      texto: [
+        "Cuidei do orçamento e das contratações, da logística, do aluguel de equipamentos, de locação e de estúdio, e dos pagamentos e contratos."
+      ],
+      midia: [
+        { t: "yt", id: "Ilx1KhGw1O0", cap: "Videoclipe" },
+        { t: "img", src: "assets/img/valentina-01.jpg" }, { t: "img", src: "assets/img/valentina-02.jpg" },
+        { t: "img", src: "assets/img/valentina-03.jpg" }, { t: "img", src: "assets/img/valentina-04.jpg" },
+        { t: "img", src: "assets/img/valentina-05.jpg" }, { t: "img", src: "assets/img/valentina-06.jpg" },
+        { t: "img", src: "assets/img/valentina-07.jpg" }, { t: "img", src: "assets/img/valentina-08.jpg" },
+        { t: "img", src: "assets/img/valentina-09.jpg" }, { t: "img", src: "assets/img/valentina-10.jpg" }
+      ]
+    },
+    "uma-praia": {
+      titulo: "Uma Praia em Nossas Vidas", ano: "2025",
+      papel: "Assistente de transporte",
+      tipo: "Longa-metragem",
+      cover: { src: "assets/img/uma-praia-cover.jpg", pos: "50% 50%" },
+      preview: "assets/vid/prev/praia.mp4",
+      texto: [
+        "Fiz a prestação de contas do transporte, apoiei o mapa de transporte e coordenei os veículos da produção: maquinária, elétrica, câmera, van de som, van de equipe, carros de elenco e motoboys."
+      ],
+      midia: [1, 2, 3, 4, 5, 6].map(i => ({ t: "video", src: `assets/vid/praia-${i}.mp4`, cap: i === 1 ? "Bastidores" : "" }))
+    },
+    "benegripe": {
+      titulo: "Benegripe", ano: "2025",
+      papel: "Assistente de locação",
+      tipo: "Publicidade",
+      cover: { bg: "#2f4a3d" },
+      resumo: "Abertura do set, vistoria e contato com o dono da locação.",
+      texto: [
+        "Abri o set, fiz a vistoria da locação e fui o contato com o dono do espaço durante as gravações."
+      ],
+      midia: [{ t: "video", src: "assets/vid/benegripe.mp4", cap: "Bastidores" }]
+    },
+    "series-verticais": {
+      titulo: "Séries verticais", ano: "2024–25",
+      papel: "1º e 2º assistente de produção",
+      tipo: "Quatro séries para formato vertical · gravadas de dezembro de 2024 a maio de 2025",
+      cover: { src: "assets/img/series-01.jpg", pos: "50% 40%" },
+      preview: "assets/vid/prev/series.mp4",
+      texto: [
+        "Montei e cuidei da estrutura de set, quase como um platô, garantindo que todas as equipes tivessem as condições para gravar. Negociava com os donos das locações, coordenei o deslocamento da estrutura e a locação e devolução de equipamentos e infraestrutura.",
+        "Com um ritmo de gravação muito rápido, eu sempre planejava cinco ou seis cenas à frente."
+      ],
+      lista: [
+        "O Retorno da Herdeira Perdida (português), 1º assistente de produção",
+        "El Regreso de la Heredera Perdida (espanhol), 2º assistente de produção",
+        "O Retorno da Glória do Meu Marido (El Regreso de Mi Esposo a la Grandeza), 2º assistente de produção",
+        "Conquistei um Bilionário, 1º assistente de produção"
+      ],
+      midia: [
+        { t: "video", src: "assets/vid/series-herdeira.mp4", poster: "assets/img/series-01.jpg", cap: "O Retorno da Herdeira Perdida, trailer" },
+        { t: "video", src: "assets/vid/series-gloria.mp4", poster: "assets/img/series-02.jpg", cap: "O Retorno da Glória do Meu Marido, trailer" },
+        { t: "video", src: "assets/vid/series-regreso.mp4", poster: "assets/img/series-03.jpg", cap: "El Regreso de la Heredera Perdida" },
+        { t: "img", src: "assets/img/series-04.jpg" }
+      ]
+    },
+    "firme": {
+      titulo: "Firme", ano: "2024",
+      papel: "Produtor executivo",
+      tipo: "Curta-metragem · selecionado em 15 festivais",
+      cover: { src: "assets/img/firme-01.jpg", pos: "50% 30%" },
+      texto: [
+        "Cuidei do orçamento, do aluguel de equipamentos, das contratações e dos termos, da alimentação, da infraestrutura e do transporte.",
+        "A gravação foi no Teatro Paulo Eiró, teatro municipal de São Paulo, com isenção da São Paulo Film Commission."
+      ],
+      midia: [
+        { t: "img", src: "assets/img/firme-01.jpg" }, { t: "img", src: "assets/img/firme-02.jpg" },
+        { t: "img", src: "assets/img/firme-03.jpg" }, { t: "img", src: "assets/img/firme-04.jpg" },
+        { t: "img", src: "assets/img/firme-05.jpg" }
+      ]
+    },
+    "deixa-joao": {
+      titulo: "Deixa, João", ano: "2024",
+      papel: "Direção, produção e roteiro",
+      papeis: { producao: "Produção", direcao: "Direção, produção e roteiro" },
+      tipo: "Curta-metragem · Pináculo Filmes · selecionado em 9 festivais",
+      cover: { src: "assets/img/deixa-joao-01.jpg", pos: "50% 30%" },
+      texto: [
+        "Rita e João decidem seguir o caminho inverso e fugir da capital em busca de uma vida melhor.",
+        "Foram três diárias, com baixo orçamento, total liberdade artística e colaboração horizontal. Um apagão de quatro dias em São Paulo atingiu uma das diárias, e resolvi na hora com um espelho rebatendo a luz do sol pela janela, que funcionou melhor que os refletores."
+      ],
+      midia: [
+        { t: "img", src: "assets/img/deixa-joao-01.jpg" }, { t: "img", src: "assets/img/deixa-joao-02.jpg" },
+        { t: "img", src: "assets/img/deixa-joao-03.jpg" }, { t: "img", src: "assets/img/deixa-joao-04.jpg" }
+      ]
+    },
+    "outras-producao": {
+      titulo: "Outras experiências", ano: "", texto_card: true,
+      papel: "Experiências de produção",
+      tipo: "",
+      cover: { bg: "#2b3a40" },
+      resumo: "Sangue Quente, TV Cultura e 48ª Mostra de SP.",
+      texto: [
+        "Sangue Quente, documentário para a Netflix (Paranoid), 2025. Cuidei da logística, incluindo as regras de acesso ao presídio e duas frentes de gravação, em Atibaia e Mogi das Cruzes. Enviei com antecedência as listas de pessoas e equipamentos, orientei a equipe e conferia tudo na entrada. Projeto cancelado antes do fim das gravações e não lançado.",
+        "TV Cultura, estagiário de produção nos programas Clássicos e Prelúdio.",
+        "48ª Mostra Internacional de Cinema de São Paulo, monitor."
+      ],
+      midia: []
+    },
+    "savannah-bay": {
+      titulo: "Savannah Bay é Você", ano: "2026",
+      papel: "Assistente de direção",
+      tipo: "Peça de teatro · Itaú Cultural",
+      cover: { src: "assets/img/savannah-bay-01.jpg", pos: "50% 40%" },
+      texto: [
+        "Estive em todos os ensaios e cuidei da sala de ensaio. Atendi as demandas de sistemas, cenário e dispositivos de cena, fiz cortes no roteiro e anotei os pontos-chave para passar à equipe.",
+        "Depois acompanhei a peça e supervisionei os elementos, sistemas e dispositivos de palco."
+      ],
+      creditos: "Fotos: Alê Cartan",
+      midia: [
+        { t: "img", src: "assets/img/savannah-bay-01.jpg" }, { t: "img", src: "assets/img/savannah-bay-02.jpg" }
+      ]
+    },
+    "descriacao": {
+      titulo: "Des-criação", ano: "2026",
+      papel: "Assistente de direção",
+      tipo: "Curta-metragem · Itaú Cultural · direção de André Guerreiro, com Helena Ignez",
+      cover: { src: "assets/img/descriacao-01.jpg", pos: "50% 40%" },
+      preview: "assets/vid/prev/descriacao.mp4",
+      texto: [
+        "Organizei o set e a ordem do dia, montei o plano de filmagem e o cronograma, e fiz a comunicação entre direção, produção e equipe técnica."
+      ],
+      midia: [
+        { t: "video", src: "assets/vid/descriacao-1.mp4", cap: "Bastidores" },
+        { t: "video", src: "assets/vid/descriacao-2.mp4" }, { t: "video", src: "assets/vid/descriacao-3.mp4" },
+        { t: "video", src: "assets/vid/descriacao-4.mp4" }, { t: "video", src: "assets/vid/descriacao-5.mp4" },
+        { t: "img", src: "assets/img/descriacao-01.jpg" }, { t: "img", src: "assets/img/descriacao-02.jpg" },
+        { t: "img", src: "assets/img/descriacao-03.jpg" }
+      ]
+    },
+    "alem-do-palco": {
+      titulo: "Além do Palco", ano: "2022",
+      papel: "Direção",
+      tipo: "Curta-metragem documental",
+      cover: { src: "assets/img/alem-do-palco-01.jpg", fit: "contain", bg: "#0d0d0e" },
+      texto: [
+        "Curta documental que fiz na faculdade, a partir de um estudo meu sobre Eduardo Coutinho. Tem quatro personagens."
+      ],
+      midia: [{ t: "img", src: "assets/img/alem-do-palco-01.jpg" }]
+    },
+    "nando-viana": {
+      titulo: "Nando Viana", ano: "2026",
+      papel: "Diretor de fotografia, editor e colorista",
+      papeis: { fotografia: "Diretor de fotografia", edicao: "Editor de vídeo e colorista" },
+      tipo: "Espetáculo multicâmera em 4K · novembro de 2026",
+      cover: { src: "assets/img/nando-viana-01.jpg", pos: "58% 50%" },
+      texto: [
+        "Fiz a direção de fotografia de um espetáculo gravado com cinco câmeras Sony FX3. Cuidei dos enquadramentos, da composição e da iluminação, e da configuração e integração dos equipamentos de imagem e som."
+      ],
+      variantes: {
+        edicao: { texto: [
+          "Editei e finalizei o espetáculo multicâmera em 4K: sincronização, montagem narrativa e seleção de planos no Premiere Pro, e correção de cor e uniformização da imagem no DaVinci Resolve."
+        ] }
+      },
+      midia: [
+        { t: "img", src: "assets/img/nando-viana-01.jpg" }, { t: "img", src: "assets/img/nando-viana-02.jpg" },
+        { t: "img", src: "assets/img/nando-viana-03.jpg" }, { t: "img", src: "assets/img/nando-viana-04.jpg" }
+      ]
+    },
+    "noites-mal-dormidas": {
+      titulo: "Noites Mal Dormidas", ano: "2025",
+      papel: "Fotografia",
+      tipo: "Livro de Giovanna Pezolato · retratos em estúdio",
+      cover: { bg: "#4a3430" },
+      resumo: "Retratos em estúdio para o livro de Giovanna Pezolato: capa, contracapa, foto da autora e abertura de capítulos.",
+      texto: [
+        "Fui convidado pela autora para fotografar o livro, que ainda estava sendo escrito. Depois de conversarmos sobre o tema, fizemos retratos em estúdio para a capa, a contracapa, a foto da autora e a abertura de capítulos. Cerca de dez fotos entraram na publicação."
+      ],
+      midia: []
+    },
+    "vestido-de-noiva": {
+      titulo: "Vestido de Noiva", ano: "2024",
+      papel: "Assistente de captação audiovisual",
+      tipo: "Peça de teatro · Sesc Consolação · direção de Helena Ignez",
+      cover: { src: "assets/img/vestido-01.jpg", pos: "70% 50%" },
+      texto: [
+        "Fiz a pesquisa e a curadoria de imagem e produzi o material audiovisual das projeções do espetáculo, o que envolveu fotografia, iluminação e composição de quadro."
+      ],
+      midia: [
+        { t: "img", src: "assets/img/vestido-01.jpg" }, { t: "img", src: "assets/img/vestido-02.jpg" },
+        { t: "img", src: "assets/img/vestido-03.jpg" }, { t: "img", src: "assets/img/vestido-04.jpg" },
+        { t: "img", src: "assets/img/vestido-05.jpg" }
+      ]
+    },
+    "outras-fotografia": {
+      titulo: "Outras experiências", ano: "", texto_card: true,
+      papel: "Experiências em fotografia",
+      tipo: "",
+      cover: { bg: "#2b3a40" },
+      resumo: "Técnico cinematográfico na Monstercam.",
+      texto: [
+        "Monstercam, técnico cinematográfico: manutenção, separação e preparação de equipamentos, logística de retirada e devolução e atendimento às equipes de produção."
+      ],
+      midia: []
+    },
+    "outras-edicao": {
+      titulo: "Outras experiências", ano: "", texto_card: true,
+      papel: "Experiências em edição",
+      tipo: "",
+      cover: { bg: "#2b3a40" },
+      resumo: "Produtor de vídeo na Ativa T&D, de 2020 a 2022.",
+      texto: [
+        "Ativa T&D, produtor de vídeo, de 2020 a 2022."
+      ],
+      midia: []
+    },
+    "eclipse": {
+      titulo: "Eclipse", ano: "2024",
+      papel: "Assistente de arte",
+      tipo: "Longa-metragem de Djin Sganzerla · fevereiro de 2024",
+      cover: { src: "assets/img/eclipse-01.jpg", pos: "42% 50%" },
+      preview: "assets/vid/prev/eclipse.mp4",
+      texto: [
+        "Fui assistente de arte e ajudei também na contra-regragem: produção de objetos, montagem e dressing de cenário e desprodução."
+      ],
+      midia: [
+        { t: "img", src: "assets/img/eclipse-01.jpg" },
+        { t: "video", src: "assets/vid/eclipse-1.mp4", cap: "Bastidores" },
+        { t: "video", src: "assets/vid/eclipse-2.mp4" }, { t: "video", src: "assets/vid/eclipse-3.mp4" }
+      ]
+    }
+  },
+  sobre: {
+    bio: "Desenvolvo projetos da ideia à gravação e resolvo os problemas de produção que surgem no caminho. Sou formado em Cinema e Audiovisual, fundador do coletivo Pináculo Filmes e proprietário da produtora Bola Amarela Filmes.",
+    blocos: [
+      { titulo: "Formação", itens: [
+        "Cinema e Audiovisual, Universidade São Judas Tadeu, 2020 a 2023",
+        "Produção Executiva, Polo do Velho Oeste, 2024",
+        "Assistência de Direção, Academia Internacional de Cinema, 2021"
+      ]},
+      { titulo: "Ferramentas", itens: [
+        "Premiere Pro, DaVinci Resolve, Illustrator",
+        "Final Draft, Celtx",
+        "Excel, Google Workspace, Office, Espheras/Profilme"
+      ]},
+      { titulo: "Idiomas", itens: ["Inglês fluente"] }
+    ]
+  }
+};

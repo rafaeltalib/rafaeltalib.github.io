@@ -1,0 +1,172 @@
+(function () {
+  var S = window.SITE, W = S.trabalhos;
+  var stage = document.getElementById('stage');
+  var nav = document.getElementById('nav');
+  var work = document.getElementById('work');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch = window.matchMedia('(hover: none)').matches;
+  var current = null; // área exibida
+
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  nav.innerHTML = S.areas.map(function (a) { return '<a href="#/' + a.id + '" data-a="' + a.id + '">' + a.nome + '</a>'; }).join('');
+
+  function papelDe(t, area) { return (t.papeis && t.papeis[area]) || t.papel; }
+
+  /* ---------- mural ---------- */
+  function renderArea(area) {
+    if (current === area) return;
+    current = area;
+    stage.innerHTML = '';
+    document.body.classList.toggle('light', area === 'sobre');
+    Array.prototype.forEach.call(nav.children, function (a) {
+      if (a.dataset.a === area) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.title = (area === 'sobre' ? 'Sobre' : nomeArea(area)) + ' · Rafael Talib';
+    if (area === 'sobre') return renderSobre();
+
+    var slugs = S.ordem[area] || [];
+    var m = el('div', 'mural');
+    var single = slugs.length === 1;
+    if (single) {
+      m.classList.add('is-single');
+      var c0 = W[slugs[0]].cover;
+      if (c0 && c0.src) { var bk = el('img', 'backdrop'); bk.src = c0.src; bk.alt = ''; m.appendChild(bk); }
+    }
+    slugs.forEach(function (slug) {
+      var t = W[slug], c = t.cover || {};
+      var a = el('a', 'strip' + (t.texto_card || !c.src ? ' textcard' : '') + (c.fit === 'contain' ? ' contain' : '') + (single ? ' single' : ''));
+      a.href = '#/' + area + '/' + slug;
+      a.dataset.slug = slug;
+      if (c.bg) a.style.setProperty('--bg', c.bg);
+      if (c.pos) a.style.setProperty('--pos', c.pos);
+      a.setAttribute('aria-label', t.titulo + (t.ano ? ', ' + t.ano : '') + (t.papel ? ', ' + papelDe(t, area) : ''));
+      if (c.src) { var im = el('img'); im.src = c.src; im.alt = ''; im.decoding = 'async'; a.appendChild(im); }
+      if (t.preview && !reduce) {
+        var v = el('video'); v.muted = true; v.loop = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.dataset.src = t.preview; v.setAttribute('aria-hidden', 'true'); a.appendChild(v);
+        v.addEventListener('playing', function () { a.classList.add('playing'); });
+      }
+      var cap = el('div', 'cap');
+      cap.innerHTML = '<h2>' + esc(t.titulo) + '</h2>' + (t.ano ? '<span class="y">' + esc(t.ano) + '</span>' : '') + (!t.texto_card ? '<span class="more">' + esc(papelDe(t, area)) + '</span>' : '');
+      if (el_isText(a)) cap.insertAdjacentHTML('beforeend', '<p class="exc">' + esc(resumo(t, area)) + '</p>');
+      a.appendChild(cap);
+      m.appendChild(a);
+    });
+    stage.appendChild(m);
+
+    function setOn(a) {
+      Array.prototype.forEach.call(m.querySelectorAll('.strip.on'), function (o) { if (o !== a) off(o); });
+      a.classList.add('on'); m.classList.add('focus');
+      var v = a.querySelector('video');
+      if (v) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    function off(a) {
+      a.classList.remove('on', 'playing');
+      var v = a.querySelector('video'); if (v) v.pause();
+    }
+    function clear() { Array.prototype.forEach.call(m.querySelectorAll('.strip.on'), off); m.classList.remove('focus'); }
+    Array.prototype.forEach.call(m.querySelectorAll('.strip'), function (a) {
+      a.addEventListener('mouseenter', function () { if (!touch) setOn(a); });
+      a.addEventListener('focus', function () { setOn(a); });
+      a.addEventListener('click', function (e) {
+        if (touch && !a.classList.contains('on') && !single) { e.preventDefault(); setOn(a); }
+      });
+    });
+    m.addEventListener('mouseleave', function () { if (!touch) clear(); });
+    m.addEventListener('focusout', function (e) { if (!m.contains(e.relatedTarget)) clear(); });
+    if (single) { var s0 = m.querySelector('.strip'); s0.classList.add('on'); }
+  }
+
+  function el_isText(a) { return a.classList.contains('textcard'); }
+  function resumo(t, area) {
+    if (t.resumo) return t.resumo;
+    var v = (t.variantes && t.variantes[area]) || {}; var x = (v.texto || t.texto)[0];
+    if (x.length <= 190) return x;
+    var cut = x.slice(0, 190); return cut.slice(0, cut.lastIndexOf(' ')) + '…';
+  }
+  function nomeArea(id) { var a = S.areas.filter(function (x) { return x.id === id; })[0]; return a ? a.nome : ''; }
+
+  /* ---------- sobre ---------- */
+  function renderSobre() {
+    var s = S.sobre, c = S.contato;
+    var pg = el('div', 'about');
+    var h = '<div class="in"><div><p class="bio">' + esc(s.bio) + '</p><div class="bl ct"><h3>Contato</h3><a href="mailto:' + c.email + '">' + c.email + '</a><a href="' + c.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + c.imdb + '" target="_blank" rel="noopener">IMDb</a></div></div><div>';
+    s.blocos.forEach(function (b) {
+      h += '<div class="bl"><h3>' + esc(b.titulo) + '</h3><ul>' + b.itens.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>';
+    });
+    h += '</div></div>';
+    pg.innerHTML = h;
+    stage.appendChild(pg);
+  }
+
+  /* ---------- trabalho ---------- */
+  var openSlug = null;
+  function openWork(slug, area) {
+    var t = W[slug]; if (!t) return;
+    openSlug = slug;
+    var v = (t.variantes && t.variantes[area]) || {};
+    var texto = v.texto || t.texto;
+    var c = t.cover || {};
+    work.innerHTML = '';
+    work.style.setProperty('--bgc', c.bg || '#1a1c1f');
+    if (c.src) { var bd = el('img', 'bd'); bd.src = c.src; bd.alt = ''; work.appendChild(bd); work.appendChild(Object.assign(el('div', 'bdc'), { style: 'opacity:.35;background:#000' })); }
+    else work.appendChild(el('div', 'bdc'));
+    var close = el('button', 'close', 'Fechar'); close.type = 'button'; close.addEventListener('click', closeWork);
+    work.appendChild(close);
+    var wrap = el('div', 'wrap');
+    var col = el('div', 'col');
+    col.innerHTML = '<h1 id="work-title">' + esc(t.titulo) + '</h1>' +
+      '<p class="papel">' + esc(papelDe(t, area)) + (t.ano ? ' · ' + esc(t.ano) : '') + '</p>' +
+      (t.tipo ? '<p class="tipo">' + esc(t.tipo) + '</p>' : '') +
+      '<div class="txt">' + texto.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+      (t.lista ? '<ul>' + t.lista.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
+      (t.creditos ? '<p class="cred">' + esc(t.creditos) + '</p>' : '');
+    wrap.appendChild(col);
+    if (t.midia && t.midia.length) {
+      var rail = el('div', 'rail' + (t.midia.length === 1 ? ' solo' : ''));
+      t.midia.forEach(function (m) {
+        var f = el('figure', 'item'), n;
+        if (m.t === 'img') { n = el('img'); n.src = m.src; n.alt = t.titulo; n.loading = 'lazy'; n.decoding = 'async'; }
+        else if (m.t === 'video') { n = el('video'); n.controls = true; n.setAttribute('playsinline', ''); n.preload = 'metadata'; n.src = m.src + '#t=0.1'; if (m.poster) n.poster = m.poster; }
+        else if (m.t === 'yt') { n = el('iframe'); n.src = 'https://www.youtube-nocookie.com/embed/' + m.id; n.title = t.titulo; n.allow = 'accelerometer; encrypted-media; picture-in-picture; fullscreen'; n.allowFullscreen = true; n.loading = 'lazy'; }
+        f.appendChild(n);
+        if (m.cap) f.appendChild(el('figcaption', null, esc(m.cap)));
+        rail.appendChild(f);
+      });
+      rail.addEventListener('wheel', function (e) {
+        if (window.innerWidth > 820 && Math.abs(e.deltaY) > Math.abs(e.deltaX) && rail.scrollWidth > rail.clientWidth) { rail.scrollLeft += e.deltaY; e.preventDefault(); }
+      }, { passive: false });
+      wrap.appendChild(rail);
+    } else { work.classList.add('nomedia'); }
+    work.appendChild(wrap);
+    work.hidden = false;
+    void work.offsetWidth;
+    work.classList.add('open');
+    work.scrollTop = 0;
+    document.title = t.titulo + ' · Rafael Talib';
+    close.focus({ preventScroll: true });
+  }
+  function hideWork() {
+    if (openSlug === null) return;
+    openSlug = null;
+    work.classList.remove('open', 'nomedia');
+    Array.prototype.forEach.call(work.querySelectorAll('video'), function (v) { v.pause(); });
+    setTimeout(function () { if (openSlug === null) { work.hidden = true; work.innerHTML = ''; } }, 480);
+  }
+  function closeWork() { location.hash = '#/' + (current || 'producao'); }
+
+  /* ---------- rotas ---------- */
+  function route() {
+    var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    var area = parts[0] || 'producao';
+    if (!S.areas.some(function (a) { return a.id === area; })) area = 'producao';
+    renderArea(area);
+    var slug = parts[1];
+    if (slug && W[slug] && (S.ordem[area] || []).indexOf(slug) > -1) openWork(slug, area);
+    else { hideWork(); document.title = (area === 'sobre' ? 'Sobre' : nomeArea(area)) + ' · Rafael Talib'; }
+  }
+  window.addEventListener('hashchange', route);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openSlug !== null) closeWork(); });
+  route();
+})();
