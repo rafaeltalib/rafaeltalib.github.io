@@ -26,7 +26,7 @@ window.SITE = {
       titulo: "Habeas Corpus", ano: "2026",
       papel: "Assistente de produção de locação",
       tipo: "Série Netflix · Café Royal · direção geral de Luiz Villaça · gravada de dezembro de 2025 a março de 2026",
-      cover: { src: "assets/img/habeas-corpus-01.jpg", pos: "30% 50%" },
+      cover: { src: "assets/img/habeas-capa.jpg", pos: "50% 30%" },
       texto: [
         "Responsável pela abertura das locações, pelas vistorias e pela interlocução entre a equipe e os proprietários dos espaços, resolvendo imprevistos durante as diárias.",
         "Quando uma locação muito específica foi perdida de última hora, com três diárias em risco e uma semana para repor, percorreu de carro edifícios com o perfil procurado e, por indicação de uma arquiteta, chegou à gerência do prédio que acabou sendo utilizado."
@@ -197,18 +197,18 @@ window.SITE = {
       titulo: "Além do Palco", ano: "2022",
       papel: "Direção",
       tipo: "Curta-metragem documental",
-      cover: { src: "assets/img/alem-do-palco-01.jpg", fit: "contain", bg: "#0d0d0e" },
+      cover: { src: "assets/img/alem-capa.jpg", pos: "50% 50%" },
       texto: [
         "Curta documental realizado na faculdade, a partir de um estudo sobre Eduardo Coutinho, com quatro personagens."
       ],
-      midia: [{ t: "img", src: "assets/img/alem-do-palco-01.jpg" }]
+      midia: [{ t: "img", src: "assets/img/alem-do-palco-01.jpg" }, { t: "img", src: "assets/img/alem-do-palco-02.jpg" }, { t: "img", src: "assets/img/alem-do-palco-03.jpg" }]
     },
     "nando-viana": {
       titulo: "Nando Viana", ano: "2026",
       papel: "Diretor de fotografia, editor e colorista",
       papeis: { producao: "Diretor de fotografia, editor e colorista", fotografia: "Diretor de fotografia", edicao: "Editor de vídeo e colorista" },
       tipo: "Espetáculo multicâmera em 4K · novembro de 2026",
-      cover: { src: "assets/img/nando-viana-01.jpg", pos: "58% 50%" },
+      cover: { src: "assets/img/nando-capa.jpg", pos: "50% 25%" },
       texto: [
         "Direção de fotografia de um espetáculo gravado com cinco câmeras Sony FX3, com responsabilidade por enquadramentos, composição e iluminação, além da configuração e integração dos equipamentos de imagem e som."
       ],
@@ -238,7 +238,7 @@ window.SITE = {
       titulo: "Vestido de Noiva", ano: "2024",
       papel: "Assistente de captação audiovisual",
       tipo: "Peça de teatro · Sesc Consolação · direção de Helena Ignez",
-      cover: { src: "assets/img/vestido-01.jpg", pos: "70% 50%" },
+      cover: { src: "assets/img/vestido-capa.jpg", pos: "50% 25%" },
       texto: [
         "Pesquisa e curadoria de imagem e produção do material audiovisual das projeções do espetáculo, envolvendo fotografia, iluminação e composição de quadro."
       ],
@@ -274,7 +274,7 @@ window.SITE = {
       titulo: "Eclipse", ano: "2024",
       papel: "Assistente de arte",
       tipo: "Longa-metragem de Djin Sganzerla · fevereiro de 2024",
-      cover: { src: "assets/img/eclipse-01.jpg", pos: "42% 50%" },
+      cover: { src: "assets/img/eclipse-capa.jpg", pos: "50% 40%" },
       preview: "assets/vid/prev/eclipse.mp4",
       texto: [
         "Assistente de arte, com apoio também à contrarregragem: produção de objetos, montagem e dressing de cenário e desprodução."
