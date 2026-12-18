@@ -181,3 +181,15 @@ body.light .top{padding-bottom:12px}
   .strip.contain>img:not(.bgb){object-fit:cover;padding:0}
   nav{padding-right:60vw}
 }
+
+.sarr{display:none}
+@media (min-width:821px){
+  .mural.scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-behavior:auto}
+  .mural.scroll::-webkit-scrollbar{display:none}
+  .mural.scroll .strip{flex:0 0 calc(100vw / 7);transition:flex-basis .75s var(--ease),filter .6s var(--ease),transform .75s var(--ease)}
+  .mural.scroll .strip.on{flex:0 0 calc(100vw / 7 * 3)}
+  .sarr{display:grid;place-items:center;position:fixed;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font:700 26px Archivo,sans-serif;cursor:pointer;z-index:30;backdrop-filter:blur(6px);transition:background .25s,color .25s}
+  .sarr[hidden]{display:none}
+  .sarr:hover{background:#fff;color:#000}.sarr:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .sarr.prev{left:16px}.sarr.next{right:16px}
+}
