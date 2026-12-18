@@ -16,11 +16,11 @@ window.SITE = {
   ],
   /* ordem dentro de cada área = ordem dos cards */
   ordem: {
-    todos: ["nando-viana", "habeas-corpus", "piadocas", "descriacao", "savannah-bay", "firme", "deixa-joao", "valentina", "uma-praia", "series-verticais", "benegripe", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "alem-do-palco", "outras-producao"],
-    producao: ["nando-viana", "habeas-corpus", "piadocas", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao", "outras-producao"],
+    todos: ["nando-viana", "habeas-corpus", "piadocas", "descriacao", "savannah-bay", "firme", "deixa-joao", "valentina", "uma-praia", "series-verticais", "benegripe", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "alem-do-palco", "tv-cultura", "sangue-quente", "ativa-td", "monstercam", "mostra-48"],
+    producao: ["nando-viana", "habeas-corpus", "piadocas", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao", "tv-cultura", "sangue-quente", "ativa-td", "mostra-48"],
     direcao: ["savannah-bay", "descriacao", "deixa-joao", "alem-do-palco"],
-    fotografia: ["nando-viana", "noites-mal-dormidas", "vestido-de-noiva", "outras-fotografia"],
-    edicao: ["nando-viana", "outras-edicao"],
+    fotografia: ["nando-viana", "noites-mal-dormidas", "vestido-de-noiva", "monstercam"],
+    edicao: ["nando-viana", "ativa-td"],
     arte: ["eclipse"]
   },
   trabalhos: {
@@ -149,16 +149,62 @@ window.SITE = {
         { t: "img", src: "assets/img/deixa-joao-03.jpg" }, { t: "img", src: "assets/img/deixa-joao-04.jpg" }
       ]
     },
-    "outras-producao": {
-      titulo: "Outras experiências", ano: "", texto_card: true,
-      papel: "Experiências de produção",
+    "tv-cultura": {
+      titulo: "TV Cultura", ano: "2023",
+      papel: "Estagiário de produção",
+      tipo: "Programas Clássicos e Prelúdio",
+      cover: { src: "assets/img/tvcultura-01.jpg", pos: "50% 50%" },
+      texto: [
+        "Estágio de produção nos programas Clássicos e Prelúdio da TV Cultura."
+      ],
+      midia: [
+        { t: "img", src: "assets/img/tvcultura-01.jpg" },
+        { t: "video", src: "assets/vid/tvcultura-1.mp4" },
+        { t: "img", src: "assets/img/tvcultura-02.jpg" },
+        { t: "video", src: "assets/vid/tvcultura-2.mp4" },
+        { t: "img", src: "assets/img/tvcultura-03.jpg" },
+        { t: "video", src: "assets/vid/tvcultura-3.mp4" },
+        { t: "img", src: "assets/img/tvcultura-04.jpg" }
+      ]
+    },
+    "sangue-quente": {
+      titulo: "Sangue Quente", ano: "2025", texto_card: true,
+      papel: "Logística de produção",
+      tipo: "Documentário para a Netflix (Paranoid)",
+      cover: { bg: "#3a2b2b" },
+      texto: [
+        "Responsável pela logística, incluindo as regras de acesso ao presídio e duas frentes de gravação, em Atibaia e Mogi das Cruzes. Enviou com antecedência as listas de pessoas e equipamentos, orientou a equipe e conferiu a entrada de todos.",
+        "Projeto cancelado antes do fim das gravações e não lançado."
+      ],
+      midia: []
+    },
+    "ativa-td": {
+      titulo: "Ativa T&D", ano: "2020 a 2022", texto_card: true,
+      papel: "Produtor de vídeo",
       tipo: "",
       cover: { bg: "#2b3a40" },
-      resumo: "Sangue Quente, TV Cultura e 48ª Mostra de SP.",
       texto: [
-        "Sangue Quente, documentário para a Netflix (Paranoid), 2025. Responsável pela logística, incluindo as regras de acesso ao presídio e duas frentes de gravação, em Atibaia e Mogi das Cruzes. Enviou com antecedência as listas de pessoas e equipamentos, orientou a equipe e conferiu a entrada de todos. Projeto cancelado antes do fim das gravações e não lançado.",
-        "TV Cultura, estagiário de produção nos programas Clássicos e Prelúdio.",
-        "48ª Mostra Internacional de Cinema de São Paulo, monitor."
+        "Produção e pós-produção de vídeos educativos, da organização das demandas à finalização dos materiais. Desenvolvimento de conteúdos audiovisuais voltados à comunicação e ao aprendizado, traduzindo temas e informações complexas em uma linguagem clara, acessível e didática. Atuação também na organização de processos de produção de eventos, documentação de ocorrências e identificação de melhorias operacionais."
+      ],
+      midia: []
+    },
+    "monstercam": {
+      titulo: "Monstercam", ano: "2024", texto_card: true,
+      papel: "Técnico cinematográfico",
+      tipo: "",
+      cover: { bg: "#2b3340" },
+      texto: [
+        "Locadora de equipamentos cinematográficos."
+      ],
+      midia: []
+    },
+    "mostra-48": {
+      titulo: "48ª Mostra Internacional de Cinema de São Paulo", ano: "2024", texto_card: true,
+      papel: "Monitor",
+      tipo: "",
+      cover: { bg: "#40332b" },
+      texto: [
+        "Monitor na 48ª Mostra Internacional de Cinema de São Paulo."
       ],
       midia: []
     },
@@ -249,28 +295,6 @@ window.SITE = {
         { t: "img", src: "assets/img/vestido-03.jpg" }, { t: "img", src: "assets/img/vestido-04.jpg" },
         { t: "img", src: "assets/img/vestido-05.jpg" }
       ]
-    },
-    "outras-fotografia": {
-      titulo: "Outras experiências", ano: "", texto_card: true,
-      papel: "Experiências em fotografia",
-      tipo: "",
-      cover: { bg: "#2b3a40" },
-      resumo: "Técnico cinematográfico na Monstercam.",
-      texto: [
-        "Monstercam, técnico cinematográfico: manutenção, separação e preparação de equipamentos, logística de retirada e devolução e atendimento às equipes de produção."
-      ],
-      midia: []
-    },
-    "outras-edicao": {
-      titulo: "Outras experiências", ano: "", texto_card: true,
-      papel: "Experiências em edição",
-      tipo: "",
-      cover: { bg: "#2b3a40" },
-      resumo: "Produtor de vídeo na Ativa T&D, de 2020 a 2022.",
-      texto: [
-        "Ativa T&D, produtor de vídeo, de 2020 a 2022."
-      ],
-      midia: []
     },
     "eclipse": {
       titulo: "Eclipse", ano: "2024",
