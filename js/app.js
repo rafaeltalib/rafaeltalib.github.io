@@ -91,7 +91,7 @@
   function renderSobre() {
     var s = S.sobre, c = S.contato;
     var pg = el('div', 'about');
-    var h = '<div class="in"><div><p class="bio">' + esc(s.bio) + '</p><div class="bl ct"><h3>Contato</h3><a href="mailto:' + c.email + '">' + c.email + '</a><a href="' + c.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + c.imdb + '" target="_blank" rel="noopener">IMDb</a></div></div><div>';
+    var h = '<div class="in"><div><p class="bio">' + esc(s.bio) + '</p><div class="bl ct"><h3>Contato</h3><a href="mailto:' + c.email + '">' + c.email + '</a><a href="' + c.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + c.imdb + '" target="_blank" rel="noopener">IMDb</a></div></div><div>' + (s.foto ? '<img class="me" src="' + s.foto + '" alt="Rafael Talib">' : '');
     s.blocos.forEach(function (b) {
       h += '<div class="bl"><h3>' + esc(b.titulo) + '</h3><ul>' + b.itens.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>';
     });
@@ -121,6 +121,7 @@
       (t.tipo ? '<p class="tipo">' + esc(t.tipo) + '</p>' : '') +
       '<div class="txt">' + texto.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
       (t.lista ? '<ul>' + t.lista.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
+      (t.links ? t.links.map(function (l) { return '<p class="lk"><a href="' + l.url + '" target="_blank" rel="noopener">' + esc(l.txt) + '</a></p>'; }).join('') : '') +
       (t.creditos ? '<p class="cred">' + esc(t.creditos) + '</p>' : '');
     wrap.appendChild(col);
     if (t.midia && t.midia.length) {

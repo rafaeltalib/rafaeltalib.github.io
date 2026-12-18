@@ -15,7 +15,7 @@ window.SITE = {
   ],
   /* ordem dentro de cada área = ordem dos cards */
   ordem: {
-    producao: ["habeas-corpus", "piadocas", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao", "outras-producao"],
+    producao: ["nando-viana", "habeas-corpus", "piadocas", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao", "outras-producao"],
     direcao: ["savannah-bay", "descriacao", "deixa-joao", "alem-do-palco"],
     fotografia: ["nando-viana", "noites-mal-dormidas", "vestido-de-noiva", "outras-fotografia"],
     edicao: ["nando-viana", "outras-edicao"],
@@ -41,6 +41,7 @@ window.SITE = {
       titulo: "Piadocas", ano: "2026",
       papel: "Produtor audiovisual",
       tipo: "Conteúdo vertical para Instagram",
+      links: [{ txt: "Ver o perfil no Instagram", url: "https://www.instagram.com/piadocas/" }],
       cover: { src: "assets/img/piadocas-poster-ilha.jpg", pos: "50% 30%" },
       preview: "assets/vid/prev/piadocas.mp4",
       texto: [
@@ -205,7 +206,7 @@ window.SITE = {
     "nando-viana": {
       titulo: "Nando Viana", ano: "2026",
       papel: "Diretor de fotografia, editor e colorista",
-      papeis: { fotografia: "Diretor de fotografia", edicao: "Editor de vídeo e colorista" },
+      papeis: { producao: "Diretor de fotografia, editor e colorista", fotografia: "Diretor de fotografia", edicao: "Editor de vídeo e colorista" },
       tipo: "Espetáculo multicâmera em 4K · novembro de 2026",
       cover: { src: "assets/img/nando-viana-01.jpg", pos: "58% 50%" },
       texto: [
@@ -217,6 +218,7 @@ window.SITE = {
         ] }
       },
       midia: [
+        { t: "yt", id: "OITdFCPAxdI", cap: "Espetáculo completo" },
         { t: "img", src: "assets/img/nando-viana-01.jpg" }, { t: "img", src: "assets/img/nando-viana-02.jpg" },
         { t: "img", src: "assets/img/nando-viana-03.jpg" }, { t: "img", src: "assets/img/nando-viana-04.jpg" }
       ]
@@ -285,6 +287,7 @@ window.SITE = {
     }
   },
   sobre: {
+    foto: "assets/img/rafael.jpg",
     bio: "Desenvolvo projetos da ideia à gravação e resolvo os problemas de produção que surgem no caminho. Sou formado em Cinema e Audiovisual, fundador do coletivo Pináculo Filmes e proprietário da produtora Bola Amarela Filmes.",
     blocos: [
       { titulo: "Formação", itens: [

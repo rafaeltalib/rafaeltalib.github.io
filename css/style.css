@@ -122,3 +122,6 @@ body.light :focus-visible{outline-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+.about .me{display:block;width:min(100%,380px);aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;margin-bottom:40px}
+.work .lk{margin-top:14px}.work .lk a{font-weight:700;font-size:17px;border-bottom:2px solid currentColor;text-decoration:none;padding-bottom:2px}
