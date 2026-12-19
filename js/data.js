@@ -12,18 +12,20 @@ window.SITE = {
     { id: "fotografia", nome: "Fotografia" },
     { id: "edicao", nome: "Edição e cor" },
     { id: "arte", nome: "Arte e cena" },
+    { id: "estudo-ia", nome: "Estudo IA" },
     { id: "outros", nome: "Outros" },
     { id: "sobre", nome: "Sobre" }
   ],
   /* ordem dentro de cada área = ordem dos cards */
   ordem: {
-    todos: ["nando-viana", "habeas-corpus", "piadocas", "tv-cultura", "after-movie", "descriacao", "savannah-bay", "firme", "deixa-joao", "valentina", "uma-praia", "series-verticais", "benegripe", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "alem-do-palco"],
+    todos: ["nando-viana", "habeas-corpus", "piadocas", "tv-cultura", "after-movie", "descriacao", "savannah-bay", "firme", "deixa-joao", "valentina", "uma-praia", "series-verticais", "benegripe", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "estudo-pensao", "alem-do-palco"],
     producao: ["nando-viana", "habeas-corpus", "piadocas", "after-movie", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao"],
     direcao: ["savannah-bay", "descriacao", "deixa-joao", "alem-do-palco"],
     fotografia: ["nando-viana", "after-movie", "noites-mal-dormidas", "vestido-de-noiva"],
     edicao: ["nando-viana", "after-movie"],
     outros: ["tv-cultura", "sangue-quente", "ativa-td", "monstercam", "mostra-48"],
-    arte: ["eclipse"]
+    arte: ["eclipse"],
+    "estudo-ia": ["estudo-pensao"]
   },
   trabalhos: {
     "habeas-corpus": {
@@ -108,6 +110,29 @@ window.SITE = {
         { t: "video", src: "assets/vid/aftermovie-baile-objetivo.mp4", poster: "assets/img/aftermovie-poster-baile-objetivo.jpg", cap: "Baile Objetivo E10" },
         { t: "video", src: "assets/vid/aftermovie-colacao-cotil.mp4", poster: "assets/img/aftermovie-poster-colacao-cotil.jpg", cap: "Colação Cotil" },
         { t: "video", src: "assets/vid/aftermovie-colacao-ana.mp4", poster: "assets/img/aftermovie-poster-colacao-ana.jpg", cap: "Colação Ana" }
+      ]
+    },
+    "estudo-pensao": {
+      titulo: "Fez 18, acabou a pensão?", ano: "2026",
+      papel: "Criação, direção e animação",
+      tipo: "Estudo IA · vídeo didático para Instagram",
+      cover: { src: "assets/img/estudoia-capa.jpg", pos: "50% 40%" },
+      texto: [
+        "Este vídeo é um estudo: um teste de como transformar um tema jurídico complexo em um vídeo curto, vertical e fácil de entender, no formato dos conteúdos didáticos de Instagram.",
+        "O tema é a pensão alimentícia. Quando o filho faz 18 anos, a pensão não termina automaticamente: segundo a Súmula 358 do STJ, é preciso uma decisão judicial, e o filho tem o direito de ser ouvido. Muita gente entende isso errado, com consequências reais para famílias. Por isso o tema serve ao teste: o conteúdo é denso e precisa ser explicado em pouco mais de 30 segundos, com linguagem simples.",
+        "O objetivo é desenvolver uma linguagem própria de animação educativa, com personagens recorrentes, identidade visual definida e um método de produção que possa ser repetido. No futuro, o formato pode servir à comunicação institucional e de serviço público, aproximando o cidadão de informações que costumam chegar em linguagem técnica.",
+        "Primeiro foi feita uma versão em vetor chapado, para validar roteiro, ritmo e narração. Depois o vídeo migrou para o estilo de recorte de papel, inspirado no teatrinho de papel brasileiro. As peças (personagens, cenários e objetos) foram geradas com IA e tratadas por Rafael Talib. A animação, as sombras suaves, a legenda e a sincronização com a narração foram montadas em código. A narração usa voz sintética (ElevenLabs) e os efeitos sonoros foram sintetizados.",
+        "Escolhas de direção ao longo do processo:"
+      ],
+      lista: [
+        "Legenda reposicionada para o primeiro terço do quadro, para não colidir com a interface do Instagram",
+        "Cenários desfocados para separar o personagem do fundo",
+        "Nenhum símbolo oficial, como brasão ou bandeira",
+        "Personagens com os braços junto ao corpo quando parados; ao gesticular, entram braços de tirinha de papel presos por uma tachinha, como articulação de teatrinho"
+      ],
+      midia: [
+        { t: "video", src: "assets/vid/estudoia-pensao.mp4", poster: "assets/img/estudoia-capa.jpg", cap: "Versão final, em recorte de papel" },
+        { t: "img", src: "assets/img/estudoia-comparativo.jpg", cap: "Da versão em vetor chapado (acima) ao recorte de papel (abaixo)" }
       ]
     },
     "series-verticais": {
