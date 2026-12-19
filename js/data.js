@@ -18,10 +18,10 @@ window.SITE = {
   ],
   /* ordem dentro de cada área = ordem dos cards */
   ordem: {
-    todos: ["nando-viana", "habeas-corpus", "piadocas", "tv-cultura", "after-movie", "descriacao", "savannah-bay", "firme", "deixa-joao", "valentina", "uma-praia", "series-verticais", "benegripe", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "estudo-pensao", "alem-do-palco"],
+    todos: ["nando-viana", "habeas-corpus", "piadocas", "tv-cultura", "after-movie", "kinoforum", "descriacao", "savannah-bay", "firme", "deixa-joao", "valentina", "uma-praia", "series-verticais", "benegripe", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "estudo-pensao", "alem-do-palco"],
     producao: ["nando-viana", "habeas-corpus", "piadocas", "after-movie", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao"],
-    direcao: ["savannah-bay", "descriacao", "deixa-joao", "alem-do-palco"],
-    fotografia: ["nando-viana", "after-movie", "noites-mal-dormidas", "vestido-de-noiva"],
+    direcao: ["kinoforum", "savannah-bay", "descriacao", "deixa-joao", "alem-do-palco"],
+    fotografia: ["nando-viana", "after-movie", "kinoforum", "noites-mal-dormidas", "vestido-de-noiva"],
     edicao: ["nando-viana", "after-movie"],
     outros: ["tv-cultura", "sangue-quente", "ativa-td", "monstercam", "mostra-48"],
     arte: ["eclipse"],
@@ -133,6 +133,21 @@ window.SITE = {
       midia: [
         { t: "video", src: "assets/vid/estudoia-pensao.mp4", poster: "assets/img/estudoia-capa.jpg", cap: "Versão final, em recorte de papel" },
         { t: "img", src: "assets/img/estudoia-comparativo.jpg", cap: "Da versão em vetor chapado (acima) ao recorte de papel (abaixo)" }
+      ]
+    },
+    "kinoforum": {
+      titulo: "Kinoforum", ano: "2026",
+      papel: "Direção e captação de imagem",
+      tipo: "Making of de festival de cinema",
+      cover: { src: "assets/img/kinoforum-capa.jpg", pos: "50% 30%" },
+      texto: [
+        "Making of do 37º Kinoforum, Festival Internacional de Curtas de São Paulo, realizado de 20 a 30 de agosto de 2026.",
+        "Rafael Talib dirigiu o filme, fez a captação de imagem e realizou as entrevistas. A produção foi pensada com foco na equipe do Kinoforum, as pessoas que organizam e levantam o festival, um olhar que não havia aparecido em outros making-ofs do evento.",
+        "Foram cinco dias de filmagem, acompanhando a rotina do festival entre sessões, palestras, laboratórios e a cerimônia de encerramento e premiação."
+      ],
+      midia: [
+        { t: "img", src: "assets/img/kinoforum-02.jpg", cap: "Equipe do making of no 37º Kinoforum" },
+        { t: "img", src: "assets/img/kinoforum-capa.jpg", cap: "Cartaz do 37º Kinoforum" }
       ]
     },
     "series-verticais": {
