@@ -17,11 +17,11 @@ window.SITE = {
   ],
   /* ordem dentro de cada área = ordem dos cards */
   ordem: {
-    todos: ["nando-viana", "habeas-corpus", "piadocas", "tv-cultura", "descriacao", "savannah-bay", "firme", "deixa-joao", "valentina", "uma-praia", "series-verticais", "benegripe", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "alem-do-palco"],
-    producao: ["nando-viana", "habeas-corpus", "piadocas", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao"],
+    todos: ["nando-viana", "habeas-corpus", "piadocas", "tv-cultura", "after-movie", "descriacao", "savannah-bay", "firme", "deixa-joao", "valentina", "uma-praia", "series-verticais", "benegripe", "noites-mal-dormidas", "vestido-de-noiva", "eclipse", "alem-do-palco"],
+    producao: ["nando-viana", "habeas-corpus", "piadocas", "after-movie", "valentina", "uma-praia", "benegripe", "series-verticais", "firme", "deixa-joao"],
     direcao: ["savannah-bay", "descriacao", "deixa-joao", "alem-do-palco"],
-    fotografia: ["nando-viana", "noites-mal-dormidas", "vestido-de-noiva"],
-    edicao: ["nando-viana"],
+    fotografia: ["nando-viana", "after-movie", "noites-mal-dormidas", "vestido-de-noiva"],
+    edicao: ["nando-viana", "after-movie"],
     outros: ["tv-cultura", "sangue-quente", "ativa-td", "monstercam", "mostra-48"],
     arte: ["eclipse"]
   },
@@ -94,6 +94,21 @@ window.SITE = {
         "Responsável pela abertura do set, pela vistoria da locação e pelo contato com o proprietário do espaço durante as gravações."
       ],
       midia: [{ t: "video", src: "assets/vid/benegripe.mp4", cap: "Bastidores" }]
+    },
+    "after-movie": {
+      titulo: "After Movie", ano: "2026",
+      papel: "Filmmaker",
+      tipo: "Vídeos de eventos para empresas",
+      cover: { src: "assets/img/aftermovie-capa.jpg", pos: "50% 40%" },
+      texto: [
+        "O after movie é o vídeo curto que resume um evento pelos seus melhores momentos, com ritmo de clipe, imagem cuidada e edição dinâmica, pensado para circular nas redes depois da festa.",
+        "Rafael Talib cuida de todo o processo: roteiro, fotografia e edição. Os vídeos são produzidos para empresas e cada um leva o nome do evento."
+      ],
+      midia: [
+        { t: "video", src: "assets/vid/aftermovie-baile-objetivo.mp4", poster: "assets/img/aftermovie-poster-baile-objetivo.jpg", cap: "Baile Objetivo E10" },
+        { t: "video", src: "assets/vid/aftermovie-colacao-cotil.mp4", poster: "assets/img/aftermovie-poster-colacao-cotil.jpg", cap: "Colação Cotil" },
+        { t: "video", src: "assets/vid/aftermovie-colacao-ana.mp4", poster: "assets/img/aftermovie-poster-colacao-ana.jpg", cap: "Colação Ana" }
+      ]
     },
     "series-verticais": {
       titulo: "Séries verticais", ano: "2024–25",
