@@ -88,6 +88,44 @@
         pg.textContent = (i + 1) + ' / ' + cards.length;
       };
       m.addEventListener('scroll', updP, { passive: true }); setTimeout(updP, 60);
+
+      // iluminação ambiente (celular): o fundo assume as cores da capa do cartão em foco
+      var amb = el('div', 'amb'), L = [el('div', 'al'), el('div', 'al')], cache = {}, curA = -1, front = 0;
+      L.forEach(function (x) { amb.appendChild(x); }); stage.insertBefore(amb, m);
+      var rgba = function (c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; };
+      var boost = function (c) { var mx = Math.max(c[0], c[1], c[2]) || 1, k = Math.min(2.2, 175 / mx); return c.map(function (v) { return Math.min(255, Math.round(v * k)); }); };
+      var colorsOf = function (card) {
+        return new Promise(function (res) {
+          var im = card.querySelector('img:not(.bgb)');
+          if (!im) { var bg = getComputedStyle(card).backgroundColor.match(/\d+/g) || [30, 30, 30]; var c0 = bg.slice(0, 3).map(Number); return res([c0, c0, c0]); }
+          var go = function () {
+            try {
+              var cv = document.createElement('canvas'); cv.width = 8; cv.height = 24; var cx = cv.getContext('2d');
+              cx.drawImage(im, 0, 0, 8, 24); var d = cx.getImageData(0, 0, 8, 24).data, out = [];
+              for (var z = 0; z < 3; z++) { var r = 0, g = 0, b = 0, n = 0; for (var y = z * 8; y < z * 8 + 8; y++) for (var x = 0; x < 8; x++) { var o = (y * 8 + x) * 4; r += d[o]; g += d[o + 1]; b += d[o + 2]; n++; } out.push(boost([r / n, g / n, b / n].map(Math.round))); }
+              res(out);
+            } catch (e) { res([[40, 40, 40], [40, 40, 40], [40, 40, 40]]); }
+          };
+          if (im.complete && im.naturalWidth) go(); else im.addEventListener('load', go, { once: true });
+        });
+      };
+      var setAmb = function (i) {
+        if (i === curA || !mob()) return; curA = i;
+        (cache[i] = cache[i] || colorsOf(cards[i])).then(function (c) {
+          if (i !== curA) return;
+          var nx = L[1 - front];
+          nx.style.background = 'radial-gradient(120% 55% at 50% 0%,' + rgba(c[0], .9) + ',transparent 72%),radial-gradient(130% 60% at 50% 100%,' + rgba(c[2], .9) + ',transparent 72%),radial-gradient(90% 50% at 50% 50%,' + rgba(c[1], .5) + ',transparent 75%)';
+          nx.style.opacity = 1; L[front].style.opacity = 0; front = 1 - front;
+        });
+      };
+      var prevUpd = updP;
+      updP = function () {
+        prevUpd(); if (!mob()) return;
+        var w = cards[0].offsetWidth + 10, i = Math.min(cards.length - 1, Math.round(m.scrollLeft / w));
+        if (m.scrollLeft + m.clientWidth >= m.scrollWidth - 4) i = cards.length - 1; setAmb(i);
+      };
+      m.addEventListener('scroll', updP, { passive: true }); window.addEventListener('resize', function () { curA = -1; updP(); });
+      setTimeout(updP, 120);
     }
 
     function setOn(a) {
