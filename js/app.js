@@ -270,7 +270,20 @@
     if (slug && W[slug] && (S.ordem[area] || []).indexOf(slug) > -1) openWork(slug, area);
     else { hideWork(); document.title = (area === 'sobre' ? 'Sobre' : nomeArea(area)) + ' · Rafael Talib'; }
   }
-  window.addEventListener('hashchange', route);
+  /* estatísticas (GoatCounter): conta cada página/trabalho aberto e os cliques de contato */
+  function gc(o) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(o); } catch (e) {} }
+  var lastPath = null;
+  function countView() {
+    var p = '/' + (location.hash.replace(/^#\/?/, '') || 'todos');
+    if (p === lastPath) return; lastPath = p;
+    var tries = 0; (function t() { if (window.goatcounter && window.goatcounter.count) gc({ path: p, title: document.title }); else if (tries++ < 20) setTimeout(t, 250); })();
+  }
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest && e.target.closest('a[href]'); if (!l) return;
+    var h = l.getAttribute('href') || '', n = h.indexOf('mailto:') === 0 ? 'email' : /instagram\.com\/rafael/.test(h) ? 'instagram-rafael' : /imdb\.com/.test(h) ? 'imdb' : (l.closest('.lk') ? 'link-trabalho: ' + h : '');
+    if (n) gc({ path: 'clique/' + n, title: 'Clique: ' + n, event: true });
+  });
+  window.addEventListener('hashchange', function () { route(); setTimeout(countView, 50); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openSlug !== null) closeWork(); });
-  route();
+  route(); countView();
 })();
