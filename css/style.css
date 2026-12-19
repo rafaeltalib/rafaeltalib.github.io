@@ -209,3 +209,6 @@ body.light .top{padding-bottom:12px}
   .mural{background:transparent!important}
   body:not(.light) .top{background:linear-gradient(var(--ink) 40%,transparent)!important}
 }
+
+.work .wamb{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.1s var(--ease);pointer-events:none}
+.work{background:var(--ink)}
