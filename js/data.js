@@ -146,6 +146,7 @@ window.SITE = {
         "Foram cinco dias de filmagem, acompanhando a rotina do festival entre sessões, palestras, laboratórios e a cerimônia de encerramento e premiação."
       ],
       midia: [
+        { t: "yt", id: "0NvzHYR3zW8", cap: "Making of completo" },
         { t: "img", src: "assets/img/kinoforum-02.jpg", cap: "Equipe do making of no 37º Kinoforum" },
         { t: "img", src: "assets/img/kinoforum-capa.jpg", cap: "Cartaz do 37º Kinoforum" }
       ]
